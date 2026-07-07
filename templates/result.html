@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Career Results</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+</head>
+<body style="background:#0d0d0d;">
+<nav class="navbar navbar-dark px-4 py-3 d-flex justify-content-between align-items-center">
+  <a href="/" class="navbar-brand fw-bold fs-5 text-decoration-none">🎯 AI Career Recommender</a>
+  <div class="d-flex align-items-center gap-2">
+    <span class="text-white-50 me-2" style="font-size:.85rem;">👤 {{ session.user_name }}</span>
+    <a href="/assess" class="btn btn-sm btn-outline-light">Retake Assessment</a>
+    <a href="/logout" class="btn btn-sm btn-outline-danger">Logout</a>
+  </div>
+</nav>
+<div class="container py-5" style="max-width:900px">
+  <div class="text-center mb-5">
+    <div style="font-size:3rem">✅</div>
+    <h2 class="text-white fw-bold mt-2">Your AI Career Analysis</h2>
+    <p class="text-secondary">Based on your profile · Random Forest AI · 93.5% accuracy</p>
+  </div>
+
+<!-- Profile Summary  -->
+  <div class="card-dark p-4 rounded-3 mb-5">
+    <h6 class="text-secondary text-uppercase mb-3 small fw-bold">Your Profile Summary</h6>
+    <div class="row g-2">
+      <div class="col-md-3"><span class="text-secondary small">Age: </span><span class="text-white">{{ profile.age }}</span></div>
+      <div class="col-md-3"><span class="text-secondary small">Education: </span><span class="text-white">{{ profile.education }}</span></div>
+      <div class="col-md-6"><span class="text-secondary small">Skills: </span><span class="text-white">{{ profile.skills | join(', ') }}</span></div>
+      <div class="col-12"><span class="text-secondary small">Interests: </span><span class="text-white">{{ profile.interests | join(', ') }}</span></div>
+    </div>
+  </div> 
+
+  <!-- Top match -->
+  {% set top = results[0] %}
+  <div class="top-career-card p-5 rounded-3 mb-4 text-center">
+    <div style="font-size:3.5rem">{{ top.icon }}</div>
+    <div class="badge-pill mt-3 mb-2">🥇 Best Match</div>
+    <h3 class="text-white fw-bold mt-2">{{ top.career }}</h3>
+    <p class="text-white-50 mb-3">{{ top.desc }}</p>
+    <div class="confidence-bar-wrap mx-auto mb-2" style="max-width:320px">
+      <div class="confidence-bar" style="width: {{ top.score }}"></div>
+    </div>
+    <p class="text-accent fw-bold mb-4">{{ top.score }}% Confidence Match</p>
+    <div class="roadmap-section text-start mx-auto" style="max-width:520px">
+      <h6 class="text-white fw-bold mb-3">📚 Recommended Learning Roadmap</h6>
+      {% for step in top.roadmap %}
+      <div class="roadmap-step d-flex align-items-center gap-3 mb-2">
+        <div class="roadmap-num">{{ loop.index }}</div>
+        <div class="text-white" style="opacity:.85">{{ step }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Other matches -->
+  <h5 class="text-white fw-semibold mb-3">Other Strong Matches</h5>
+  <div class="row g-3 mb-5">
+    {% for r in results[1:] %}
+    <div class="col-md-6">
+      <div class="card-dark p-4 rounded-3 h-100">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <span style="font-size:2rem">{{ r.icon }}</span>
+          <div>
+            <h6 class="text-white fw-bold mb-0">{{ r.career }}</h6>
+            <small class="text-secondary">{{ r.desc }}</small>
+          </div>
+        </div>
+        <div class="confidence-bar-wrap mb-1">
+          <div class="confidence-bar confidence-bar-alt" style="width:{{ r.score }}%"></div>
+        </div>
+        <small class="text-accent">{{ r.score }}% match</small>
+        <hr style="border-color:#2a2a2a"/>
+        <ul class="list-unstyled mb-0">
+          {% for step in r.roadmap %}<li class="text-secondary small mb-1">▸ {{ step }}</li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="text-center">
+    <a href="/assess" class="btn btn-accent btn-lg px-5">Try Again with Different Skills</a>
+  </div>
+</div>
+<footer class="text-center py-4 text-secondary" style="background:#0a0a0a;font-size:.85rem;">AI Career Recommender · SZABIST University</footer>
+</body>
+</html>

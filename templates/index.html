@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Career Recommender</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+</head>
+<body>
+
+
+<nav class="navbar navbar-dark px-4 py-3 d-flex justify-content-between align-items-center">
+  <span class="navbar-brand fw-bold fs-5">🎯 AI Career Recommender</span>
+  <div class="d-flex align-items-center gap-2">
+    {% if session.user_id %}
+      <span class="text-white-50 me-2" style="font-size:.85rem;">👤 {{ session.user_name }}</span>
+      <a href="/assess" class="btn btn-sm btn-outline-light">Start Assessment</a>
+      <a href="/logout" class="btn btn-sm btn-outline-danger">Logout</a>
+    {% else %}
+      <a href="/login"    class="btn btn-sm btn-outline-light">Login</a>
+      <a href="/register" class="btn btn-sm btn-accent" style="background:linear-gradient(135deg,#6366f1,#8b5cf6);border:none;color:#fff;">Register</a>
+    {% endif %}
+  </div>
+</nav>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="container mt-3">
+      {% for category, message in messages %}
+        <div class="alert alert-{{ 'danger' if category == 'danger' else 'success' if category == 'success' else 'info' }} alert-dismissible fade show py-2" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+
+<section class="hero text-center py-5">
+  <div class="container py-4">
+    <div class="badge-pill mb-3">Powered by Random Forest AI · 93.5% Accuracy</div>
+    <h1 class="display-5 fw-bold text-white mb-3">Discover Your Ideal Career Path</h1>
+    <p class="lead text-white-50 mb-4 mx-auto" style="max-width:560px">
+      Enter your skills, interests, and education level. Our AI model trained on 2,000 profiles
+      will match you with the best-fit career and a personalised learning roadmap.
+    </p>
+    {% if session.user_id %}
+      <a href="/assess" class="btn btn-accent btn-lg px-5 py-3 fw-semibold">Start Assessment →</a>
+    {% else %}
+      <a href="/register" class="btn btn-accent btn-lg px-5 py-3 fw-semibold me-2">Get Started Free →</a>
+      <a href="/login" class="btn btn-outline-light btn-lg px-5 py-3 fw-semibold">Sign In</a>
+    {% endif %}
+  </div>
+</section>
+
+
+<section class="py-5 bg-dark">
+  <div class="container">
+    <div class="row g-4 text-center">
+      <div class="col-md-3"><div class="stat-card p-4 rounded-3">
+        <div class="stat-num">2,000</div><div class="stat-label">Training Profiles</div>
+      </div></div>
+      <div class="col-md-3"><div class="stat-card p-4 rounded-3">
+        <div class="stat-num">93.5%</div><div class="stat-label">Model Accuracy</div>
+      </div></div>
+      <div class="col-md-3"><div class="stat-card p-4 rounded-3">
+        <div class="stat-num">32</div><div class="stat-label">Career Paths</div>
+      </div></div>
+      <div class="col-md-3"><div class="stat-card p-4 rounded-3">
+        <div class="stat-num">126</div><div class="stat-label">Skills Tracked</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="py-5" style="background:#111;">
+  <div class="container">
+    <h2 class="text-center fw-bold text-white mb-5">How It Works</h2>
+    <div class="row g-4">
+      <div class="col-md-4 text-center">
+        <div class="step-icon mb-3">📋</div>
+        <h5 class="text-white fw-semibold">1. Create Account</h5>
+        <p class="text-secondary">Register for free and set up your personal profile in seconds.</p>
+      </div>
+      <div class="col-md-4 text-center">
+        <div class="step-icon mb-3">🤖</div>
+        <h5 class="text-white fw-semibold">2. AI Analysis</h5>
+        <p class="text-secondary">Our Random Forest model analyses 169 features to find your best career match.</p>
+      </div>
+      <div class="col-md-4 text-center">
+        <div class="step-icon mb-3">🗺️</div>
+        <h5 class="text-white fw-semibold">3. Get Your Roadmap</h5>
+        <p class="text-secondary">Receive top 3 career recommendations with confidence scores and learning roadmaps.</p>
+      </div>
+    </div>
+    <div class="text-center mt-5">
+      {% if session.user_id %}
+        <a href="/assess" class="btn btn-accent btn-lg px-5">Start Assessment →</a>
+      {% else %}
+        <a href="/register" class="btn btn-accent btn-lg px-5">Get Started Free →</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<footer class="text-center py-4 text-secondary" style="background:#0a0a0a; font-size:.85rem;">
+  AI Career Recommender · SZABIST University 
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
