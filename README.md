@@ -160,9 +160,3 @@ Research Analyst, UX Researcher, Cybersecurity Specialist, Biostatistician
 
 ---
 
-## 👥 Team
-
-- Vishaka Bai (2312223)
-- Maheen Arshad (2312404)  
-- Vandna (231222)
-- Soam (231217)
